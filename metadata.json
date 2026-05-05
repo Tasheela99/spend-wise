@@ -1,0 +1,6 @@
+{
+  "name": "SpendWise",
+  "description": "A daily expense manager with budget tracking and insightful visualizations.",
+  "requestFramePermissions": ["notifications"],
+  "majorCapabilities": ["notifications"]
+}

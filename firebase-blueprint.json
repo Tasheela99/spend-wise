@@ -1,0 +1,90 @@
+{
+  "entities": {
+    "expense": {
+      "title": "Expense",
+      "description": "A record of a daily expense.",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number", "description": "The amount spent." },
+        "category": { "type": "string", "description": "The category of the expense (e.g., Food, Transport)." },
+        "date": { "type": "string", "format": "date-time", "description": "When the expense occurred." },
+        "description": { "type": "string", "description": "A brief description of the expense." },
+        "userId": { "type": "string", "description": "The UID of the user who owns this expense." }
+      },
+      "required": ["amount", "category", "date", "userId"]
+    },
+    "budget": {
+      "title": "Budget",
+      "description": "A monthly budget for a specific category or overall.",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number", "description": "The budget limit." },
+        "category": { "type": "string", "description": "The category this budget applies to (or 'all')." },
+        "month": { "type": "string", "description": "The month in YYYY-MM format." },
+        "userId": { "type": "string", "description": "The UID of the user who owns this budget." }
+      },
+      "required": ["amount", "category", "month", "userId"]
+    },
+    "user": {
+      "title": "User",
+      "description": "A registered user profile.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "email": { "type": "string", "description": "The user's email address." },
+        "photoURL": { "type": "string", "description": "The user's profile picture URL." },
+        "lastLogin": { "type": "string", "format": "date-time", "description": "The timestamp of the last login." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The timestamp when the user first registered." }
+      },
+      "required": ["email", "lastLogin"]
+    },
+    "group": {
+      "title": "Group",
+      "description": "A shared expense group.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the group." },
+        "createdBy": { "type": "string", "description": "UID of the creator." },
+        "members": { "type": "array", "items": { "type": "string" }, "description": "List of member UIDs." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "createdBy", "members"]
+    },
+    "invitation": {
+      "title": "Invitation",
+      "description": "An invitation to join a group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string" },
+        "groupName": { "type": "string" },
+        "inviteeEmail": { "type": "string" },
+        "invitedBy": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "inviteeEmail", "status"]
+    }
+  },
+  "firestore": {
+    "/expenses/{expenseId}": {
+      "schema": "expense",
+      "description": "Collection of all expenses, including shared ones."
+    },
+    "/budgets/{budgetId}": {
+      "schema": "budget",
+      "description": "Collection of all budgets."
+    },
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profiles."
+    },
+    "/groups/{groupId}": {
+      "schema": "group",
+      "description": "Shared expense groups."
+    },
+    "/invitations/{invitationId}": {
+      "schema": "invitation",
+      "description": "Invitations to join groups."
+    }
+  }
+}
